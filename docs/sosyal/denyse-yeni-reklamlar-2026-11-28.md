@@ -50,4 +50,4 @@ Maliyet: P10 yaklaşık 12 HeyGen kredisi tuttu; her video için benzer bir tuta
 - **Ham dosya:** reels-2026-11-16/isinn-heygen-d3-darlene-ilk-ogrenci.mp4
 - **Kurgulu dosya:** reels-2026-11-16/isinn-d3-darlene-paylasim.mp4 (19,4 sn, 17,9 MB). İçinde kanca kartı "İlk öğrenci nereden bulunur?", altyazılar, "Sunucu yapay zekâ avatarıdır" etiketi, kapanış kartı ve kısık müzik var. Katmanlar d3/ klasöründe.
 - **P10'dan farkı:** ortadaki 4 sn'lik site kaydı yok, çünkü o karelerin dosyaları silinmişti.
-- **Durum:** henüz paylaşılmadı. Yükleme aracı 10 MB sınırlı, paylaşmadan önce sıkıştırılacak.
+- **Durum:** 2026-11-28'de TikTok, YouTube Shorts ve Instagram Reels'te yayınlandı (isinn-d3-darlene-yukle.mp4, 6,6 MB). Üçünde de AI etiketi açık, açıklamada isinn.com.tr/hizmet-ver bağlantısı var. Aynı gün kurucu videosu TikTok'ta 116, YouTube'da 165 izlenmedeydi.
