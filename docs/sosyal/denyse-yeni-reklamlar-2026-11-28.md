@@ -51,3 +51,10 @@ Maliyet: P10 yaklaşık 12 HeyGen kredisi tuttu; her video için benzer bir tuta
 - **Kurgulu dosya:** reels-2026-11-16/isinn-d3-darlene-paylasim.mp4 (19,4 sn, 17,9 MB). İçinde kanca kartı "İlk öğrenci nereden bulunur?", altyazılar, "Sunucu yapay zekâ avatarıdır" etiketi, kapanış kartı ve kısık müzik var. Katmanlar d3/ klasöründe.
 - **P10'dan farkı:** ortadaki 4 sn'lik site kaydı yok, çünkü o karelerin dosyaları silinmişti.
 - **Durum:** 2026-11-28'de TikTok, YouTube Shorts ve Instagram Reels'te yayınlandı (isinn-d3-darlene-yukle.mp4, 6,6 MB). Üçünde de AI etiketi açık, açıklamada isinn.com.tr/hizmet-ver bağlantısı var. Aynı gün kurucu videosu TikTok'ta 116, YouTube'da 165 izlenmedeydi.
+
+## Üretilen: D1 (2026-11-30, kurucu "Yeni video üret")
+- **Avatar ve ses:** Darlene, D3 ile aynı görünüm. Ses esragns.
+- **HeyGen:** proje "Isinn D1 Darlene ogrenciler seni nasil buluyor", 18 sn, 12 kredi.
+- **Ham dosya:** reels-2026-11-16/isinn-heygen-d1-darlene-ogrenciler.mp4
+- **Kurgulu dosya:** reels-2026-11-16/isinn-d1-darlene-paylasim.mp4 (20,9 sn, 7 MB, doğrudan yüklenebilir). Kanca kartı "Öğrencilerin seni nasıl buluyor?". Katmanlar d1/ klasöründe.
+- **Durum:** henüz paylaşılmadı.
