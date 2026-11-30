@@ -57,4 +57,4 @@ Maliyet: P10 yaklaşık 12 HeyGen kredisi tuttu; her video için benzer bir tuta
 - **HeyGen:** proje "Isinn D1 Darlene ogrenciler seni nasil buluyor", 18 sn, 12 kredi.
 - **Ham dosya:** reels-2026-11-16/isinn-heygen-d1-darlene-ogrenciler.mp4
 - **Kurgulu dosya:** reels-2026-11-16/isinn-d1-darlene-paylasim.mp4 (20,9 sn, 7 MB, doğrudan yüklenebilir). Kanca kartı "Öğrencilerin seni nasıl buluyor?". Katmanlar d1/ klasöründe.
-- **Durum:** henüz paylaşılmadı.
+- **Durum:** 2026-11-30'da TikTok, YouTube Shorts ve Instagram Reels'te yayınlandı. AI etiketi açık, açıklamada isinn.com.tr/hizmet-ver bağlantısı var.
