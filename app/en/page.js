@@ -46,13 +46,18 @@ export default function EnglishHomePage() {
           <span className="font-black text-base" style={{ color: "#0F1115" }}>İşinn<span style={{ color: "#2563EB" }}>.</span></span>
           <Link href="/" hrefLang="tr" style={{ color: "#2563EB" }}>Türkçe</Link>
         </nav>
+        {/* 2026-11-30: ChatGPT'den gelenlerin çoğu bu sayfaya iniyor (events.lp) ve ChatGPT bize ağırlıkla hizmet veren getiriyor.
+            Türkçe konuşan ziyaretçi ilk bakışta Türkçe vitrin açma sayfasına geçebilsin. */}
+        <Link href="/hizmet-ver" hrefLang="tr" lang="tr" className="block rounded-2xl px-4 py-3 mb-6 text-sm" style={{ background: "#F5F7FF", border: "1px solid #DCE4FF", color: "#0F1115" }}>
+          <b>Türkçe:</b> Hizmet veriyorsan vitrinini aç, işini göster. <span style={{ color: "#2563EB", fontWeight: 700 }}>Vitrin aç →</span>
+        </Link>
         <h1 className="font-sans text-3xl sm:text-4xl font-black mb-3 tracking-tight" style={{ color: "#0F1115" }}>Find the right freelancer. Showcase your talent.</h1>
         <p className="text-base mb-6" style={{ color: "#374151" }}>
           İşinn is a commission-free service discovery platform based in Turkey. Freelancers and service providers open a showcase; people looking for help browse showcases and message them directly.
         </p>
         <div className="flex flex-wrap gap-3 mb-10">
-          <Link href="/" className="px-5 py-2.5 rounded-full text-sm font-bold text-white" style={{ background: "#2563EB" }}>Browse showcases</Link>
-          <Link href="/?view=createListing" className="px-5 py-2.5 rounded-full text-sm font-bold" style={{ border: "1px solid #0F1115", color: "#0F1115" }}>Open your showcase</Link>
+          <Link href="/?view=createListing" className="px-5 py-2.5 rounded-full text-sm font-bold text-white" style={{ background: "#2563EB" }}>Open your showcase</Link>
+          <Link href="/" className="px-5 py-2.5 rounded-full text-sm font-bold" style={{ border: "1px solid #0F1115", color: "#0F1115" }}>Browse showcases</Link>
         </div>
 
         <h2 className={h2} style={{ color: "#0F1115" }}>How it works</h2>
