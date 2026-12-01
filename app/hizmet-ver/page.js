@@ -95,6 +95,10 @@ export default function HizmetVerPage({ searchParams }) {
             </div>
           ))}
         </div>
+        <p className="text-sm mt-6" style={{ color: "#6B7280" }}>
+          Becerini ek gelire nasıl çevirebileceğini düşünüyorsan:{" "}
+          <a href="/rehber/ek-gelir-ve-freelance-is-yollari" className="underline" style={{ color: "#2563EB" }}>ek gelir için ne yapılır?</a>
+        </p>
       </div>
     </div>
   );
