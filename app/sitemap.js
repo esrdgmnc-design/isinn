@@ -30,6 +30,7 @@ export default async function sitemap() {
     "/araclar/ozel-ders-ucreti-hesaplama",
     "/hizmet-fiyatlari",
     "/destek",
+    "/hizmet-ver",
   ];
   // Yasal/yardımcı sayfalar (KVKK, gizlilik, kullanım şartları, mesafeli satış,
   // iptal-iade, hesap silme) 2026-10-23'te sitemap'ten çıkarıldı: yayında ve
@@ -48,6 +49,7 @@ export default async function sitemap() {
     "/araclar/serbest-meslek-makbuzu-hesaplama": "2026-11-10",
     "/araclar/ozel-ders-ucreti-hesaplama": "2026-11-10",
     "/hizmet-fiyatlari": "2026-11-10",
+    "/hizmet-ver": "2026-12-01",
   };
   const staticEntries = staticPaths.map((path) => ({
     url: `${BASE_URL}${path}`,

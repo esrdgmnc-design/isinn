@@ -1,5 +1,6 @@
 import ProviderLandingClient from "../../components/ProviderLandingClient";
 import { getProviderAudience, PROVIDER_FAQ } from "../../lib/providerLandingContent";
+import { jsonLdString } from "../../lib/jsonLd";
 
 // Ücretli sosyal medya reklamlarının (Meta/TikTok, sağlayıcı kazanımı) yönlendirdiği
 // iniş sayfası. Soğuk trafiğe ana uygulamayı değil, tek bir net teklifi gösterir.
@@ -7,20 +8,38 @@ import { getProviderAudience, PROVIDER_FAQ } from "../../lib/providerLandingCont
 // Rakip adı bilerek hiç geçmiyor (ücretli reklamda karşılaştırmalı reklam riski
 // organik paylaşımdan yüksek, bkz. TTK m.55 / Ticari Reklam Yönetmeliği).
 
+// 2026-12-01: parametresiz /hizmet-ver dizine açıldı. Türkçe tarafta hizmet verenlere yönelik dizine açık sayfa yoktu;
+// ChatGPT'den gelenler bu yüzden İngilizce /en sayfasına iniyordu. ?meslek= sürümleri reklam iniş sayfası olarak kalır,
+// canonical ile buraya bağlanır.
+const CANONICAL = "https://www.isinn.com.tr/hizmet-ver";
+const SEO_TITLE = "Hizmet Ver, Vitrinini Aç: Özel Ders ve Danışmanlık — İşinn";
+const SEO_DESCRIPTION = "Özel ders veriyor, danışmanlık ya da freelance hizmet sunuyorsan İşinn'de vitrin aç; işini göster, seni arayan doğrudan yazsın. Komisyon yok.";
+
 export function generateMetadata({ searchParams }) {
   const audience = getProviderAudience(searchParams?.meslek);
+  if (!searchParams?.meslek) {
+    return { title: SEO_TITLE, description: SEO_DESCRIPTION, alternates: { canonical: CANONICAL } };
+  }
   return {
     title: `${audience.title} — İşinn`,
     description: audience.headline,
+    alternates: { canonical: CANONICAL },
     robots: { index: false, follow: true }, // reklam iniş sayfası, organik indekste rekabet etmesin
   };
 }
 
 export default function HizmetVerPage({ searchParams }) {
   const audience = getProviderAudience(searchParams?.meslek);
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: PROVIDER_FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
 
   return (
     <div className="max-w-md mx-auto px-5 py-14 text-center">
+      {/* eslint-disable-next-line react/no-danger */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqLd) }} />
       <p className="text-xs font-bold uppercase tracking-wide mb-2" style={{ color: "#2563EB" }}>{audience.title}</p>
       <h1 className="font-sans text-3xl font-black mb-3" style={{ color: "#0F1115" }}>{audience.headline}</h1>
       <p className="text-sm mb-2" style={{ color: "#4B5563" }}>{audience.sub}</p>

@@ -7,6 +7,7 @@ import SeoFooter from "../../../components/SeoFooter";
 import { getGuideCategories } from "../../../lib/categoryGuides";
 import ToolCallout from "../../../components/ToolCallout";
 import { toolsForGuide } from "../../../lib/tools";
+import { PRICE_GUIDES } from "../../../lib/priceGuides";
 
 const BASE_URL = "https://www.isinn.com.tr";
 
@@ -58,6 +59,7 @@ export default async function RehberPostPage({ params }) {
 
   const meta = rehberMeta(post);
   const isEn = post.lang === "en";
+  const isPriceGuide = !isEn && PRICE_GUIDES.some((g) => g.slug === post.slug);
   const L = isEn
     ? { path: "Page path", guides: "Guides", published: "Published", updated: "Updated", by: "Prepared by", short: "Short answer:", faq: "Frequently asked questions", related: "You may also like", locale: "en-US" }
     : { path: "Sayfa yolu", guides: "Rehberler", published: "Yayın", updated: "Güncelleme", by: "Hazırlayan", short: "Kısa cevap:", faq: "Sıkça Sorulan Sorular", related: "İlgini Çekebilir", locale: "tr-TR" };
@@ -124,6 +126,18 @@ export default async function RehberPostPage({ params }) {
           <p className="text-sm rounded-xl px-4 py-3 mb-6" style={{ background: "#EFF6FF", color: "#1E3A8A" }}>
             <b>{L.short}</b> {meta.shortAnswer}
           </p>
+        )}
+        {/* 2026-12-01: fiyat rehberleri Google'dan tıklama alan tek sayfa türü, ama düğme yazının sonundaydı ve rehberden
+            talep/vitrin çıkmıyordu. Kısa cevabın hemen altına iki yol: talep yaz (hizmet arayan) ve vitrin aç (hizmet veren). */}
+        {isPriceGuide && (
+          <div className="flex flex-wrap gap-2 mb-6">
+            <Link href={`/talep?utm_source=rehber&utm_medium=fiyat_rehberi&utm_campaign=${post.slug}`} className="text-sm font-bold px-4 py-2 rounded-full text-white" style={{ background: "#2563EB" }}>
+              Ne istediğini yaz, uzmanlar sana ulaşsın
+            </Link>
+            <Link href={`/hizmet-ver?utm_source=rehber&utm_medium=fiyat_rehberi&utm_campaign=${post.slug}`} className="text-sm font-bold px-4 py-2 rounded-full" style={{ border: "1px solid #0F1115", color: "#0F1115" }}>
+              Bu hizmeti veriyorsan vitrin aç
+            </Link>
+          </div>
         )}
         <div
           className="text-sm leading-relaxed rehber-body"
