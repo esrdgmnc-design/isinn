@@ -36,6 +36,7 @@ export default async function SeoFooter() {
         <Link href="/" style={link}>Ana sayfa</Link>
         <Link href="/yetenegini-farket" style={link}>Yeteneğini Farket</Link>
         <Link href="/teknoloji" style={link}>Teknoloji</Link>
+        <Link href="/sirketler-icin" style={link}>Şirketler için</Link>
         <Link href="/rehber" style={link}>Rehberler</Link>
         <Link href="/hakkimizda" style={link}>Hakkımızda</Link>
         <Link href="/en" hrefLang="en" style={link}>English</Link>

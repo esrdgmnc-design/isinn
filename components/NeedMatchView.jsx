@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import NeonWall from "./NeonWall";
 import { ArrowLeft, ChevronRight, Loader2, MapPin, Sparkles } from "lucide-react";
 import { useLanguage } from "../lib/i18n/LanguageContext";
@@ -14,6 +14,8 @@ import { trackEvent } from "../lib/analytics";
 export const NEED_PREFILL_KEY = "isinn_need_prefill";
 // Ana sayfa bento kutucuğu → bu ekran: kutucuğun örnek cümlesi kutuya hazır gelir (bir kez okunur).
 export const NEED_TEXT_KEY = "isinn_need_text";
+// /sirketler-icin gibi iniş sayfalarından gelen cümle: kutuya GERÇEK yazı olarak girer ve bir kez otomatik aranır (2026-12-03).
+export const NEED_QUERY_KEY = "isinn_need_query";
 
 export default function NeedMatchView({ realListings, onSelectListing, onBack, onPostRequest, userId }) {
   const { t } = useLanguage();
@@ -22,7 +24,11 @@ export default function NeedMatchView({ realListings, onSelectListing, onBack, o
     if (typeof window === "undefined") return "";
     try { const v = sessionStorage.getItem(NEED_TEXT_KEY) || ""; sessionStorage.removeItem(NEED_TEXT_KEY); return v.slice(0, 500); } catch { return ""; }
   });
-  const [text, setText] = useState("");
+  const [initialQuery] = useState(() => {
+    if (typeof window === "undefined") return "";
+    try { const v = sessionStorage.getItem(NEED_QUERY_KEY) || ""; sessionStorage.removeItem(NEED_QUERY_KEY); return v.slice(0, 500); } catch { return ""; }
+  });
+  const [text, setText] = useState(initialQuery);
   const [focused, setFocused] = useState(false);
   const [state, setState] = useState({ status: "idle" }); // idle | loading | done | error
   const examples = t("needMatch.examples");
@@ -56,6 +62,13 @@ export default function NeedMatchView({ realListings, onSelectListing, onBack, o
       setState({ status: "done", kind: err?.message === "ai_consent_declined" ? "consent" : "busy", results: [], prefill: null });
     }
   };
+
+  // İniş sayfasından gelen cümle bir kez aransın (geliştirmede çift effect çalışmasına karşı ref ile korunur).
+  const autoRan = useRef(false);
+  useEffect(() => {
+    if (initialQuery && !autoRan.current) { autoRan.current = true; submit(); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Sonuçları istemcideki vitrin listesinden çiz (sunucu yalnızca kimlik + etiket döndürür).
   const byId = new Map((realListings || []).map((l) => [l.dbId, l]));

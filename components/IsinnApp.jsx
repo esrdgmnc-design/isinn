@@ -2311,6 +2311,7 @@ function SiteFooter({ onNav }) {
                   kendisi hâlâ Türkçe (bkz. app/rehber) — sadece link etiketi çevrildi. */}
               <a href="/rehber" className="text-xs text-left" style={{ color: "#9CA3AF" }}>{t("footer.guides")}</a>
               <a href="/yetenegini-farket" className="text-xs text-left" style={{ color: "#9CA3AF" }}>{t("talentDiscovery.heroTitle")}</a>
+              <a href="/sirketler-icin" className="text-xs text-left" style={{ color: "#9CA3AF" }}>{t("footer.forCompanies")}</a>
             </div>
           </div>
           {/* Fiyat rehberleri (2026-11-05): ana sayfa en sık taranan sayfa; bu rehberler buradan bir tık uzakta olsun.
@@ -5322,7 +5323,7 @@ function JobDetailView({ job, onBack, onContact, currentUserId }) {
   );
 }
 
-function SearchResultsView({ query, cityFilter, onBack, onSelectListing, realListings, currentUserId }) {
+function SearchResultsView({ query, cityFilter, onBack, onSelectListing, realListings, currentUserId, onPostRequest }) {
   const { t } = useLanguage();
   const [homeOnly, setHomeOnly] = useState(false);
   // Kayıtlı arama — sahibinden.com'un "aramanı kaydet, yeni ilan gelince
@@ -5487,6 +5488,30 @@ function SearchResultsView({ query, cityFilter, onBack, onSelectListing, realLis
       {results.length === 0 ? (
         <div className="rounded-2xl border p-8 text-center" style={{ borderColor: "#E4E4E7", background: "#FFFFFF" }}>
           <p className="text-sm" style={{ color: "#6B7280" }}>{t("searchResults.empty")}</p>
+          {/* 2026-12-03: boş sonuç çıkmaz sokak olmasın — aranan kelime talep formuna hazır gider (NeedMatchView ile aynı anahtar). */}
+          {query.trim() && onPostRequest && (
+            <button
+              onClick={() => {
+                const qq = query.trim();
+                try {
+                  sessionStorage.setItem(NEED_PREFILL_KEY, JSON.stringify({
+                    title: qq.slice(0, 80),
+                    desc: "",
+                    categorySlug: synonymCategories(qq)[0] || aiKeywords?.categorySlugs?.[0] || "",
+                    province: "",
+                    remote: false,
+                    ts: Date.now(),
+                  }));
+                } catch {}
+                trackEvent("empty_search_post_click", { has_city: !!cityFilter }, currentUserId || null);
+                onPostRequest();
+              }}
+              className="mt-4 inline-flex items-center gap-2 text-sm font-bold px-5 py-2.5 rounded-full text-white"
+              style={{ background: "#0F1115" }}
+            >
+              {t("searchResults.emptyPostCta")}
+            </button>
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -13437,6 +13462,7 @@ export default function IsinnPrototype({ session, onRequireAuth, discoveryPopula
           onSelectListing={(l) => { setSelected(l); setView("detail"); }}
           realListings={realListings}
           currentUserId={userId}
+          onPostRequest={() => handleNav("post")}
         />
       )}
       {view === "createListing" && (
