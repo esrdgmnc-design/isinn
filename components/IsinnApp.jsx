@@ -2311,7 +2311,6 @@ function SiteFooter({ onNav }) {
                   kendisi hâlâ Türkçe (bkz. app/rehber) — sadece link etiketi çevrildi. */}
               <a href="/rehber" className="text-xs text-left" style={{ color: "#9CA3AF" }}>{t("footer.guides")}</a>
               <a href="/yetenegini-farket" className="text-xs text-left" style={{ color: "#9CA3AF" }}>{t("talentDiscovery.heroTitle")}</a>
-              <a href="/sirketler-icin" className="text-xs text-left" style={{ color: "#9CA3AF" }}>{t("footer.forCompanies")}</a>
             </div>
           </div>
           {/* Fiyat rehberleri (2026-11-05): ana sayfa en sık taranan sayfa; bu rehberler buradan bir tık uzakta olsun.

@@ -16,6 +16,11 @@ const nextConfig = {
       { source: "/.well-known/mcp-registry-auth", headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }] },
     ];
   },
+  // 2026-12-03: /sirketler-icin bir saat yayında kaldı, kurucu kararıyla kaldırıldı (ana sayfa tercih edildi).
+  // İçerik rehber yazısına taşındı; eski adres yeni rehbere gider.
+  async redirects() {
+    return [{ source: "/sirketler-icin", destination: "/rehber/sirketler-icin-freelance-uzman-bulma", permanent: true }];
+  },
   images: {
     // Yüklenen vitrin fotoğrafları benzersiz dosya adlarıyla saklanıyor; optimize edilmiş çıktı 31 gün önbellekte kalsın.
     minimumCacheTTL: 2678400,
