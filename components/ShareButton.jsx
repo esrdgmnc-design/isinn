@@ -24,18 +24,22 @@ export default function ShareButton({ url, title, storyCardPath = null }) {
     return fileRef.current;
   }
 
+  // 2026-12-05: paylaşılan bağlantıya utm eklenir; "bu hocayı buldum" paylaşımlarından gelen ziyaret ölçülür
+  // (AttributionCapture ilk kaynağı yakalar). Kanonik adres değişmez, yalnızca paylaşılan metin.
+  const shareUrl = url.includes("utm_") ? url : `${url}${url.includes("?") ? "&" : "?"}utm_source=paylas&utm_medium=vitrin_sayfa`;
+
   async function shareLink() {
     setOpen(false);
     if (navigator.share) {
       try {
-        await navigator.share({ title, url });
+        await navigator.share({ title, url: shareUrl });
       } catch {
         // Kullanıcı paylaşım penceresini kapattıysa sessizce geç.
       }
       return;
     }
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {

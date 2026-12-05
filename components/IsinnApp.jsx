@@ -3465,7 +3465,8 @@ function ListingDetail({ listing, onBack, onContact, userReviews, onAddReview, o
   // Vitrini paylaş: telefonda sistem paylaşım menüsü (WhatsApp/Instagram...), olmayan ortamda bağlantıyı kopyalar.
   // Bağlantı herkese açık vitrin sayfası (başlık + kapak önizlemesi); "İşinn'de görüntüle" ile uygulamaya geçilir.
   const shareThisListing = async () => {
-    const url = `https://www.isinn.com.tr/vitrin/${listing.dbId}`;
+    // 2026-12-05: utm ile paylaşımdan gelen ziyaret ölçülür (kanonik adres değişmez).
+    const url = `https://www.isinn.com.tr/vitrin/${listing.dbId}?utm_source=paylas&utm_medium=vitrin_detay`;
     trackEvent("vitrin_shared", { via: "detail", listing_id: listing.dbId || null }, currentUserId || null);
     if (navigator.share) { try { await navigator.share({ title: listing.title, url }); } catch {} return; }
     try { await navigator.clipboard.writeText(url); setShareCopied(true); setTimeout(() => setShareCopied(false), 2000); } catch {}

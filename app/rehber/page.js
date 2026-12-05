@@ -46,6 +46,7 @@ const GROUPS = [
       "ev-temizligi-kac-saat-surer",
       "iyi-ozel-ders-ogretmeni-nasil-secilir",
       "lgs-hazirlik-sureci-nasil-planlanir",
+      "yariyil-tatilinde-ozel-ders-plani",
       "ev-tadilatinda-usta-secerken-nelere-dikkat-edilmeli",
       "cocuk-bakicisi-secerken-sorulmasi-gereken-sorular",
       "freelancer-ile-calismadan-once-sorulacak-sorular",
