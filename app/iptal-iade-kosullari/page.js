@@ -19,7 +19,7 @@ export default function IptalIadePage() {
       <h2 style={h2}>1. Ücretsiz Deneme</h2>
       <p style={p}>
         Standart Üyelik, kart bilgisi istemeden başlayan bir ücretsiz deneme süresiyle gelir (güncel süre{" "}
-        <a href="/" style={{ color: "#2563EB" }}>Planlar</a> sayfasında belirtilir). Deneme süresince hiçbir
+        <a href="/?view=pricing" style={{ color: "#2563EB" }}>Planlar</a> sayfasında belirtilir). Deneme süresince hiçbir
         ücret tahsil edilmez; deneme bitmeden istediğiniz zaman, ücretsiz ve gerekçesiz şekilde vazgeçebilirsiniz.
       </p>
 

@@ -50,7 +50,7 @@ export default function MesafeliSatisPage() {
 
       <h2 style={h2}>4. Fiyat ve Ödeme</h2>
       <p style={p}>
-        Güncel fiyatlar <a href="/" style={{ color: "#2563EB" }}>Planlar</a> sayfasında KDV dahil olarak
+        Güncel fiyatlar <a href="/?view=pricing" style={{ color: "#2563EB" }}>Planlar</a> sayfasında KDV dahil olarak
         gösterilir. Ödeme, PayTR altyapısı üzerinden kredi/banka kartıyla alınır — kart bilgileri İşinn
         sunucularına hiç ulaşmaz. Abonelikler seçilen döngüye (aylık/yıllık) göre otomatik yenilenir; iptal
         edilmediği sürece bir sonraki dönem için tekrar tahsilat yapılır.

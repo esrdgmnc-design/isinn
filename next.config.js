@@ -19,7 +19,16 @@ const nextConfig = {
   // 2026-12-03: /sirketler-icin bir saat yayında kaldı, kurucu kararıyla kaldırıldı (ana sayfa tercih edildi).
   // İçerik rehber yazısına taşındı; eski adres yeni rehbere gider.
   async redirects() {
-    return [{ source: "/sirketler-icin", destination: "/rehber/sirketler-icin-freelance-uzman-bulma", permanent: true }];
+    return [
+      { source: "/sirketler-icin", destination: "/rehber/sirketler-icin-freelance-uzman-bulma", permanent: true },
+      // 2026-12-07 dış denetim: bu yaygın adresler 404 veriyordu. Yasal metinler "Planlar sayfası" diyor;
+      // künye/iletişim bilgileri Hakkımızda'da, çerez açıklaması Gizlilik Politikası'nda.
+      { source: "/planlar", destination: "/?view=pricing", permanent: false },
+      { source: "/iletisim", destination: "/hakkimizda#kunye", permanent: true },
+      { source: "/kunye", destination: "/hakkimizda#kunye", permanent: true },
+      { source: "/cerez", destination: "/gizlilik-politikasi", permanent: true },
+      { source: "/cerez-politikasi", destination: "/gizlilik-politikasi", permanent: true },
+    ];
   },
   images: {
     // Yüklenen vitrin fotoğrafları benzersiz dosya adlarıyla saklanıyor; optimize edilmiş çıktı 31 gün önbellekte kalsın.
