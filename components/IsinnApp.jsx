@@ -498,7 +498,11 @@ function computeVisibilityScore(l) {
   const ratingScore = l.reviewCount > 0 ? l.rating * 20 : 75;
   const confidenceBonus = Math.min(l.reviewCount || 0, 20); // en fazla +20
   const boostBonus = l.isBoosted ? 15 : 0; // sabit, sınırlı bonus
-  return ratingScore + confidenceBonus + boostBonus;
+  // Son 30 günde siteye giren sahiplerin vitrinleri üste (2026-12-09, kurucu kararı): sahiplerin çoğu
+  // aylardır girmiyor, müşteri mesajı cevapsız kalıyordu. +100 her puan/öne çıkarma farkından büyük;
+  // etkin olanlar kendi aralarında yine puana ve öne çıkarmaya göre sıralanır. Kimse gizlenmez.
+  const activeBonus = l.recentlyActive ? 100 : 0;
+  return ratingScore + confidenceBonus + boostBonus + activeBonus;
 }
 
 // Kullanıcının kararı: eğitim/danışmanlık/koçluk/mentörlük vitrinleriyle
@@ -13029,6 +13033,8 @@ export default function IsinnPrototype({ session, onRequireAuth, discoveryPopula
         let addonRows = [];
         let deliveredJobs = [];
         let helperFailed = false;
+        // Etkinlik listesi bağımsız: başarısız olursa sıralama eski haline döner, puanlar etkilenmez.
+        const activeIdsPromise = fetch("/api/active-providers").then((r) => (r.ok ? r.json() : { ids: [] })).catch(() => ({ ids: [] }));
         try {
           [ratingsData, addonRows, deliveredJobs] = await Promise.all([
             fetchAllPages(() => supabase.from("ratings").select("rated_profile_id, service_id, value").in("rated_profile_id", providerIds).order("id")),
@@ -13099,6 +13105,8 @@ export default function IsinnPrototype({ session, onRequireAuth, discoveryPopula
           if (r.service_id) boostedServiceIds.add(r.service_id);
           else boostedAllVitrinsProviderIds.add(r.profile_id);
         });
+        const activeProviderIds = new Set(((await activeIdsPromise) || {}).ids || []);
+        mapped.forEach((l) => { l.recentlyActive = !!l.providerId && activeProviderIds.has(l.providerId); });
         if (boostedServiceIds.size > 0 || boostedAllVitrinsProviderIds.size > 0) {
           mapped.forEach((l) => {
             l.isBoosted = boostedServiceIds.has(l.dbId) || boostedAllVitrinsProviderIds.has(l.providerId);
@@ -13526,7 +13534,7 @@ export default function IsinnPrototype({ session, onRequireAuth, discoveryPopula
           onToggleFavorite={toggleFavorite}
           onListingsChanged={fetchListings}
           onListingPatched={(fresh) => setSelected((prev) => (prev && prev.dbId === fresh.dbId
-            ? { ...prev, ...fresh, rating: prev.rating, reviewCount: prev.reviewCount, level: prev.level, isBoosted: prev.isBoosted }
+            ? { ...prev, ...fresh, rating: prev.rating, reviewCount: prev.reviewCount, level: prev.level, isBoosted: prev.isBoosted, recentlyActive: prev.recentlyActive }
             : prev))}
           onGoToPlans={() => setView("pricing")}
         />

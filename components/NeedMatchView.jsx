@@ -6,6 +6,7 @@ import { ArrowLeft, ChevronRight, Loader2, MapPin, Sparkles } from "lucide-react
 import { useLanguage } from "../lib/i18n/LanguageContext";
 import { aiFetch } from "../lib/aiConsent";
 import { trackEvent } from "../lib/analytics";
+import { activeFirstWithinScoreBand } from "../lib/activeProviders";
 
 // "Ne arıyorsun?" (2026-10-17, Freelancer'ın "Ne yapmak istediğinizi söyleyin" ekranından uyarlandı).
 // Ziyaretçi ihtiyacını kendi cümlesiyle yazar; sunucu (/api/need-match) gerçek vitrinleri isteğe
@@ -59,7 +60,8 @@ export default function NeedMatchView({ realListings, onSelectListing, onBack, o
 
   // Sonuçları istemcideki vitrin listesinden çiz (sunucu yalnızca kimlik + etiket döndürür).
   const byId = new Map((realListings || []).map((l) => [l.dbId, l]));
-  const cards = state.status === "done" ? state.results.map((r) => ({ ...r, l: byId.get(r.serviceId) })).filter((r) => r.l) : [];
+  // Aynı uyum diliminde (10 puan) son 30 günde etkin sahipler önce: yazdığı kişiden cevap alma ihtimali yüksek olsun.
+  const cards = state.status === "done" ? activeFirstWithinScoreBand(state.results.map((r) => ({ ...r, l: byId.get(r.serviceId) })).filter((r) => r.l), (r) => r.l.recentlyActive) : [];
 
   const publish = () => {
     trackEvent("need_publish_click", {}, userId);
