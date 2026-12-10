@@ -28,7 +28,7 @@ import WorkLinkEditor from "./WorkLinkEditor";
 import { safeWorkLink } from "../lib/workLink";
 import { extractJsonValue } from "../lib/jsonExtract";
 import { faqJsonLd } from "../lib/faqJsonLd";
-import { synonymCategories } from "../lib/searchSynonyms";
+import { synonymCategories, synonymTerms, textHasSynonymTerm, normTr } from "../lib/searchSynonyms";
 import { PRICE_UNITS, LESSON_CATEGORY_SLUGS, LESSON_LEVELS, LESSON_DURATIONS, LESSON_FORMATS, cleanLessonDetails } from "../lib/priceUnit";
 import {
   Search, MapPin, Star, Heart, Share2, PlayCircle, ChevronLeft, ChevronRight, ChevronDown,
@@ -5355,12 +5355,13 @@ function SearchResultsView({ query, cityFilter, onBack, onSelectListing, realLis
   // Yalnızca yedek: sorgu hiçbir vitrinde birebir geçmiyorsa devreye girer, iyi sonuç veren aramaları değiştirmez.
   const hasLiteralHit = q.length > 0 && pool.some((l) => [l.title, l.provider, l.city, l.desc || "", CATEGORIES.find((c) => c.id === l.category)?.name || ""].join(" ").toLocaleLowerCase("tr-TR").includes(q));
   const synCats = hasLiteralHit ? [] : synonymCategories(query);
+  const synTerms = hasLiteralHit ? [] : synonymTerms(query);
   const literalResults = pool
     .filter((l) => {
       const haystack = [l.title, l.provider, l.city, l.desc || "", CATEGORIES.find((c) => c.id === l.category)?.name || ""]
         .join(" ")
         .toLocaleLowerCase("tr-TR");
-      const matchesQuery = q.length === 0 || haystack.includes(q) || synCats.includes(l.category);
+      const matchesQuery = q.length === 0 || haystack.includes(q) || synCats.includes(l.category) || textHasSynonymTerm(haystack, synTerms);
       const matchesCity = cityQ.length === 0 || (l.city || "").toLocaleLowerCase("tr-TR").includes(cityQ);
       const matchesHome = !homeOnly || l.homeService === "evde" || l.homeService === "esnek";
       return matchesQuery && matchesCity && matchesHome;
@@ -5375,7 +5376,10 @@ function SearchResultsView({ query, cityFilter, onBack, onSelectListing, realLis
   const [aiExpanding, setAiExpanding] = useState(false);
   const expandedForRef = useRef("");
   useEffect(() => {
-    if (q.length < 2 || literalResults.length > 0) { setAiKeywords(null); return; }
+    // 2026-12-10: Önceden yalnızca hiç sonuç yokken çalışıyordu; "web sitemi yenilemek istiyorum" gibi
+    // cümlelerde eş anlamlı eşleşme birkaç sonuç bulunca AI hiç devreye girmiyor, uygun vitrin kaçıyordu.
+    // Artık sorgu hiçbir vitrinde birebir geçmiyorsa (cümle tipi arama) her zaman genişletilir ve sonuçlar birleşir.
+    if (q.length < 2 || hasLiteralHit) { setAiKeywords(null); return; }
     if (expandedForRef.current === q) return;
     let cancelled = false;
     (async () => {
@@ -5404,14 +5408,14 @@ function SearchResultsView({ query, cityFilter, onBack, onSelectListing, realLis
       }
     })();
     return () => { cancelled = true; };
-  }, [q, literalResults.length, query]);
+  }, [q, hasLiteralHit, query]);
 
   const aiResults = aiKeywords
     ? pool
         .filter((l) => {
-          const haystack = [l.title, l.provider, l.city, l.desc || ""].join(" ").toLocaleLowerCase("tr-TR");
+          const haystack = normTr([l.title, l.provider, l.city, l.desc || ""].join(" "));
           const matchesCategory = (aiKeywords.categorySlugs || []).includes(l.category);
-          const matchesKeyword = (aiKeywords.keywords || []).some((k) => haystack.includes(String(k).toLocaleLowerCase("tr-TR")));
+          const matchesKeyword = (aiKeywords.keywords || []).some((k) => { const kk = normTr(String(k)).trim(); return kk.length > 2 && haystack.includes(kk); });
           const matchesCity = cityQ.length === 0 || (l.city || "").toLocaleLowerCase("tr-TR").includes(cityQ);
           const matchesHome = !homeOnly || l.homeService === "evde" || l.homeService === "esnek";
           return (matchesCategory || matchesKeyword) && matchesCity && matchesHome;
@@ -5419,8 +5423,10 @@ function SearchResultsView({ query, cityFilter, onBack, onSelectListing, realLis
         .sort((a, b) => computeVisibilityScore(b) - computeVisibilityScore(a))
     : [];
 
-  const results = literalResults.length > 0 ? literalResults : aiResults;
-  const isAiBoosted = literalResults.length === 0 && aiResults.length > 0;
+  // Birebir eşleşme varsa yalnız o; yoksa eş anlamlı sonuçlar önde, AI'ın eklediği yenileri arkada.
+  const aiExtra = hasLiteralHit ? [] : aiResults.filter((l) => !literalResults.some((x) => x.id === l.id));
+  const results = [...literalResults, ...aiExtra];
+  const isAiBoosted = aiExtra.length > 0;
 
   // Pazar açığı analizi için — hangi aramaların az/hiç sonuç döndürdüğünü
   // görmek, hangi kategorilere talep var ama arz yok sorusuna gerçek veriyle
